@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 
 - Process links the same way whether or not `parse` is given `url:`, as Readability.js does. Without a URL, relative URLs are still left as they are
+- Collapse runs of whitespace in the `<title>`, as Readability.js does: a title split over several lines now comes back on one line (`<title>\n  Hello\n  World\n</title>` gives `Hello World`)
 
 ## 0.10.0 (2026-11-23)
 
