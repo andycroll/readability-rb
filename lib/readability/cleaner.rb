@@ -636,8 +636,13 @@ module Readability
             if resolved.path.nil? || resolved.path.empty?
               resolved.path = "/"
             end
-            # Lowercase hostname (JS new URL() does this per WHATWG URL spec)
-            resolved.host = resolved.host.downcase if resolved.host
+            # Lowercase hostname (JS new URL() does this per WHATWG URL spec).
+            # URI#host= clears the userinfo, so put it back.
+            if resolved.host
+              userinfo = resolved.userinfo
+              resolved.host = resolved.host.downcase
+              resolved.userinfo = userinfo if userinfo
+            end
           end
           resolved.to_s
         rescue URI::InvalidURIError, URI::InvalidComponentError, URI::BadURIError

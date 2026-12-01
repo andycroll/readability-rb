@@ -204,7 +204,7 @@ class TestAPI < Minitest::Test
     content = Readability.parse(page.call(""), url: "ftp://x/dir/page").content
     %w[ftp://x/dir/x ftp://x/abs/p ftp://x/up ftp://x/dir/y.png].each { |u| assert_includes content, u }
 
-    content = Readability.parse(page.call(""), url: "FTP://X.COM/D/f").content
-    assert_includes content, 'href="ftp://x.com/D/x"'
+    content = Readability.parse(page.call(""), url: "FTP://u:p@X.COM:2121/D/f").content
+    assert_includes content, 'href="ftp://u:p@x.com:2121/D/x"'
   end
 end
