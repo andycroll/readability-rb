@@ -631,7 +631,7 @@ module Readability
         begin
           resolved = join_uri(base_uri, uri)
           # Match JS URL normalization
-          if resolved.is_a?(URI::HTTP)
+          if resolved.is_a?(URI::HTTP) || resolved.scheme == "ftp"
             # Add trailing slash for scheme-based URLs with empty path
             if resolved.path.nil? || resolved.path.empty?
               resolved.path = "/"
