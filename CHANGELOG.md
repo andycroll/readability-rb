@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Resolve relative links against `ftp:` page URLs and `<base href>` values, as Readability.js does, instead of raising `NoMethodError`
+
 ## 0.11.0 (2026-11-28)
 
 - Process links the same way whether or not `parse` is given `url:`, as Readability.js does. Without a URL, relative URLs are still left as they are

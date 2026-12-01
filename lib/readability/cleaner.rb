@@ -581,6 +581,14 @@ module Readability
       clean_classes(article_content) unless @keep_classes
     end
 
+    # URI.join, except that URI::FTP#merge raises NoMethodError, so ftp: bases
+    # are merged as generic URIs.
+    def join_uri(base, ref)
+      base = URI.parse(base)
+      base = URI::Generic.new(*URI.split(base.to_s)) if base.is_a?(URI::FTP)
+      base.merge(ref)
+    end
+
     # Port of _fixRelativeUris (JS line 457-536)
     def fix_relative_uris(article_content)
       document_uri = @url
@@ -592,7 +600,7 @@ module Readability
         base_href = base_element["href"]
         if base_href && !base_href.empty?
           begin
-            base_uri = URI.join(document_uri, base_href).to_s
+            base_uri = join_uri(document_uri, base_href).to_s
           rescue URI::InvalidURIError, URI::InvalidComponentError, URI::BadURIError
             # keep document_uri as base
           end
@@ -621,7 +629,7 @@ module Readability
         end
 
         begin
-          resolved = URI.join(base_uri, uri)
+          resolved = join_uri(base_uri, uri)
           # Match JS URL normalization
           if resolved.is_a?(URI::HTTP)
             # Add trailing slash for scheme-based URLs with empty path

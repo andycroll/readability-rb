@@ -191,4 +191,17 @@ class TestAPI < Minitest::Test
 
     assert_includes content, "Click here or <span><b>there</b> now</span>, <a href=\"/rel\">rel</a> <img src=\"pic.png\">"
   end
+
+  # Ruby's URI::FTP#merge raises; Readability.js resolves links against ftp: URLs like any other.
+  def test_resolves_links_against_ftp_urls
+    links = "<p>#{"The quick brown fox jumps over the lazy dog, again and again. " * 12}" \
+            "<a href='x'>x</a> <a href='/abs/p'>a</a> <a href='../up'>u</a> <img src='y.png'></p>"
+    page = ->(head) { "<html><head>#{head}</head><body><article>#{links}</article></body></html>" }
+
+    content = Readability.parse(page.call("<base href='ftp://x/d/'>"), url: "https://e.com/").content
+    %w[ftp://x/d/x ftp://x/abs/p ftp://x/up ftp://x/d/y.png].each { |u| assert_includes content, u }
+
+    content = Readability.parse(page.call(""), url: "ftp://x/dir/page").content
+    %w[ftp://x/dir/x ftp://x/abs/p ftp://x/up ftp://x/dir/y.png].each { |u| assert_includes content, u }
+  end
 end
