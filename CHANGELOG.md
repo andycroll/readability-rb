@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 0.13.0 (2026-12-03)
+
 - Remove `Scoring#get_char_count`. Parsing hasn't called it since 0.3.0, and it miscounted a trailing separator
 
 ## 0.12.0 (2026-12-03)
