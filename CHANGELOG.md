@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 0.12.0 (2026-12-03)
+
 - Resolve relative links against `ftp:` page URLs and `<base href>` values, as Readability.js does, instead of raising `NoMethodError`
 - Keep the user and password in resolved links (`http://user@Host/a/` gives `http://user@host/a/x`, not `http://host/a/x`)
 
