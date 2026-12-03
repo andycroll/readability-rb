@@ -79,12 +79,6 @@ module Readability
       children_length.to_f / text_length
     end
 
-    # Port of _getCharCount (JS line 2102)
-    # Counts occurrences of +separator+ in the element's inner text.
-    def get_char_count(element, separator = ",")
-      get_inner_text(element).split(separator).length - 1
-    end
-
     # Returns the content score for a candidate node, defaulting to 0.
     def content_score(node)
       @candidates.dig(node, :content_score) || 0
