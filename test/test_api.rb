@@ -221,7 +221,7 @@ class TestAPI < Minitest::Test
     content = Readability.parse(page.call(""), url: "data:text/html,x").content
     ['href="x"', 'href="/abs"', 'href="#f"', 'src="y.png"'].each { |s| assert_includes content, s }
 
-    content = Readability.parse(page.call("<base href='sub/'>"), url: "about:blank").content
-    assert_includes content, 'href="x"'
+    content = Readability.parse(page.call("<base href='sub/#fr'>"), url: "about:blank").content
+    ['href="x"', 'href="#f"'].each { |s| assert_includes content, s }
   end
 end
