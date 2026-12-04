@@ -207,4 +207,21 @@ class TestAPI < Minitest::Test
     content = Readability.parse(page.call(""), url: "FTP://u:p@X.COM:2121/D/f").content
     assert_includes content, 'href="ftp://u:p@x.com:2121/D/x"'
   end
+
+  # Like the WHATWG URL parser in Readability.js, only a fragment resolves against
+  # a base with no path, such as mailto: or data:; other relative links stay as they are.
+  def test_relative_links_against_base_without_path
+    links = "<p>#{"The quick brown fox jumps over the lazy dog, again and again. " * 12}" \
+            "<a href='x'>x</a> <a href='/abs'>a</a> <a href='#f'>f</a> <img src='y.png' srcset='y.png 1x, z.png 2x'></p>"
+    page = ->(head) { "<html><head>#{head}</head><body><article>#{links}</article></body></html>" }
+
+    content = Readability.parse(page.call("<base href='mailto:a@b'>"), url: "https://e.com/d/").content
+    ['href="x"', 'href="/abs"', 'href="mailto:a@b#f"', 'src="y.png"', 'srcset="y.png 1x, z.png 2x"'].each { |s| assert_includes content, s }
+
+    content = Readability.parse(page.call(""), url: "data:text/html,x").content
+    ['href="x"', 'href="/abs"', 'href="#f"', 'src="y.png"'].each { |s| assert_includes content, s }
+
+    content = Readability.parse(page.call("<base href='sub/'>"), url: "about:blank").content
+    assert_includes content, 'href="x"'
+  end
 end
