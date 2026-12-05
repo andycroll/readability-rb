@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Leave relative links as they are when the page URL or `<base href>` has no path to resolve against, such as `mailto:` or `data:`, as Readability.js does. Only `#fragment` links resolve against it
+
 ## 0.13.0 (2026-12-03)
 
 - Remove `Scoring#get_char_count`. Parsing hasn't called it since 0.3.0, and it miscounted a trailing separator

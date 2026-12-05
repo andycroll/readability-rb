@@ -582,9 +582,13 @@ module Readability
     end
 
     # URI.join, except that URI::FTP#merge raises NoMethodError, so ftp: bases
-    # are merged as generic URIs.
+    # are merged as generic URIs. Like the WHATWG URL parser, only a fragment
+    # resolves against a base with no path, such as mailto: or data:.
     def join_uri(base, ref)
       base = URI.parse(base)
+      if base.opaque && !ref.start_with?("#") && URI.parse(ref).relative?
+        raise URI::BadURIError, "#{ref} has no path to resolve against in #{base}"
+      end
       base = URI::Generic.new(*URI.split(base.to_s)) if base.is_a?(URI::FTP)
       base.merge(ref)
     end
@@ -649,6 +653,9 @@ module Readability
           # URI.join failed — try manual resolution as a relative path
           begin
             base = URI.parse(base_uri)
+            # A base with no path, such as mailto:, has nothing to resolve against
+            next uri if base.opaque
+
             # Remove filename from base path to get directory
             base_dir = base.path.sub(%r{/[^/]*\z}, "/")
             base.path = base_dir + uri
