@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 0.14.0 (2026-12-05)
+
 - Leave relative links as they are when the page URL or `<base href>` has no path to resolve against, such as `mailto:` or `data:`, as Readability.js does. Only `#fragment` links resolve against it
 
 ## 0.13.0 (2026-12-03)
