@@ -130,12 +130,6 @@ module Readability
       begin
         # JS reads document.title, which collapses runs of ASCII whitespace
         cur_title = orig_title = js_trim((@doc.at_css("title")&.text || "").gsub(/[\t\n\f\r ]+/, " "))
-
-        # If title came back as something other than a string (shouldn't happen
-        # with Nokogiri, but match JS logic)
-        if !cur_title.is_a?(String)
-          cur_title = orig_title = get_inner_text(@doc.css("title").first)
-        end
       rescue
         # ignore exceptions setting the title
       end
