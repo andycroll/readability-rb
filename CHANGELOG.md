@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Document that `parse` and `readerable?` raise `ArgumentError` for pages over `max_attributes` or `max_tree_depth`, and that `max_attributes` also takes `-1` to disable the limit
+
 ## 0.14.0 (2026-12-05)
 
 - Leave relative links as they are when the page URL or `<base href>` has no path to resolve against, such as `mailto:` or `data:`, as Readability.js does. Only `#fragment` links resolve against it
