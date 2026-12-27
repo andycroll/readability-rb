@@ -92,8 +92,18 @@ result = Readability.parse(html, serializer: ->(el) { el.to_html })
 | `allowed_video_regex` | Regex for allowed video embed URLs | built-in |
 | `link_density_modifier` | Adjust link density calculation | `0` |
 | `serializer` | Lambda to serialize the content element | `inner_html` |
-| `max_attributes` | Max attributes per element at parse time | `1000` |
+| `max_attributes` | Max attributes per element at parse time (`-1` to disable) | `1000` |
 | `max_tree_depth` | Max document tree depth at parse time (`-1` to disable) | `1000` |
+
+`Readability.parse` and `Readability.readerable?` raise `ArgumentError` when a page goes over `max_attributes` or `max_tree_depth`, and `parse` raises `RuntimeError` when it has more elements than `max_elems_to_parse`. Rescue these if you parse pages you don't control:
+
+```ruby
+begin
+  result = Readability.parse(html)
+rescue ArgumentError, RuntimeError
+  result = nil
+end
+```
 
 ## Contributing
 
