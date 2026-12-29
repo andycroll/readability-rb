@@ -105,6 +105,10 @@ rescue ArgumentError, RuntimeError
 end
 ```
 
+## Versioning
+
+This gem follows [Semantic Versioning](https://semver.org). Until 1.0, a minor version can contain breaking changes. Only the latest release gets fixes, including security fixes.
+
 ## Contributing
 
 Everyone is encouraged to help improve this project. Here are a few ways you can help:
