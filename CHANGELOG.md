@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 0.15.0 (2026-12-30)
+
 - Allow any Nokogiri from 1.17 up, including 2.x and date-based versions. The old `~> 1.17` requirement held apps on Nokogiri 1.x. To stay on 1.x, add `gem "nokogiri", "~> 1.17"` to your Gemfile
 
 ## 0.14.1 (2026-12-27)
