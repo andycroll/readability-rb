@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Allow any Nokogiri from 1.17 up, including 2.x and date-based versions. The old `~> 1.17` requirement held apps on Nokogiri 1.x. To stay on 1.x, add `gem "nokogiri", "~> 1.17"` to your Gemfile
+
 ## 0.14.1 (2026-12-27)
 
 - Document that `parse` and `readerable?` raise `ArgumentError` for pages over `max_attributes` or `max_tree_depth`, that `parse` raises `RuntimeError` for pages over `max_elems_to_parse`, and that `max_attributes` also takes `-1` to disable the limit, with an example of rescuing them
